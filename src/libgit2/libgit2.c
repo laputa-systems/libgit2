@@ -250,6 +250,8 @@ const char *git_libgit2_feature_backend(git_feature_t feature)
 	case GIT_FEATURE_SHA256:
 #if defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_BUILTIN)
 		return "builtin";
+#elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_GRAVIOLA)
+		return "graviola";
 #elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_OPENSSL)
 		return "openssl";
 #elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_OPENSSL_FIPS)

@@ -55,6 +55,8 @@ elseif(USE_SHA256 STREQUAL "OpenSSL" OR USE_SHA256 STREQUAL "OpenSSL-Dynamic" OR
 	file(GLOB UTIL_SRC_SHA256 hash/openssl.*)
 elseif(USE_SHA256 STREQUAL "CommonCrypto")
 	file(GLOB UTIL_SRC_SHA256 hash/common_crypto.*)
+elseif(USE_SHA256 STREQUAL "Rustls-Graviola")
+	file(GLOB UTIL_SRC_SHA256 hash/graviola.*)
 elseif(USE_SHA256 STREQUAL "mbedTLS")
 	file(GLOB UTIL_SRC_SHA256 hash/mbedtls.*)
 elseif(USE_SHA256 STREQUAL "Win32")
