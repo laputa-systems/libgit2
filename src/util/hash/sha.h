@@ -36,6 +36,10 @@ typedef struct git_hash_sha256_ctx git_hash_sha256_ctx;
 # include "collisiondetect.h"
 #endif
 
+#if defined(GIT_SHA256_GRAVIOLA)
+# include "graviola.h"
+#endif
+
 #if defined(GIT_SHA256_BUILTIN)
 # include "builtin.h"
 #endif

@@ -206,6 +206,8 @@ void test_core_features__backends(void)
 
 #if defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_BUILTIN)
 	cl_assert_equal_s("builtin", sha256);
+#elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_GRAVIOLA)
+	cl_assert_equal_s("graviola", sha256);
 #elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_OPENSSL)
 	cl_assert_equal_s("openssl", sha256);
 #elif defined(GIT_EXPERIMENTAL_SHA256) && defined(GIT_SHA256_OPENSSL_FIPS)

@@ -284,7 +284,9 @@ Dependency options:
 * `USE_SHA256=type`: selects the SHA256 mechanism to use; `type` can be
   set to `HTTPS` to use the system or HTTPS driver, `builtin`, or one of
   `OpenSSL`, `OpenSSL-Dynamic`, `OpenSSL-FIPS` (to use FIPS compliant
-  routines in OpenSSL), `CommonCrypto`, or `Schannel`. Defaults to `HTTPS`.
+  routines in OpenSSL), `CommonCrypto`, `Schannel`, or `Rustls-Graviola`.
+  The Graviola backend requires a `rustls.pc` package with the streaming
+  `rustls_graviola_sha256_*` API. Defaults to `HTTPS`.
 * `USE_GSSAPI=<on/off>`: enables GSSAPI for SPNEGO authentication on
   Unix. Defaults to `OFF`.
 * `USE_HTTP_PARSER=type`: selects the HTTP Parser; either `http-parser`
