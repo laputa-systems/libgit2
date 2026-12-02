@@ -24,6 +24,7 @@
 #include "streams/registry.h"
 #include "streams/mbedtls.h"
 #include "streams/openssl.h"
+#include "streams/rustls.h"
 #include "streams/socket.h"
 #include "transports/ssh_libssh2.h"
 
@@ -50,6 +51,7 @@ int git_libgit2_init(void)
 		git_stream_registry_global_init,
 		git_socket_stream_global_init,
 		git_openssl_stream_global_init,
+		git_rustls_stream_global_init,
 		git_mbedtls_stream_global_init,
 		git_mwindow_global_init,
 		git_pool_global_init,
@@ -124,7 +126,9 @@ const char *git_libgit2_feature_backend(git_feature_t feature)
 		break;
 
 	case GIT_FEATURE_HTTPS:
-#if defined(GIT_HTTPS) && defined(GIT_OPENSSL)
+#if defined(GIT_HTTPS) && defined(GIT_RUSTLS_GRAVIOLA)
+		return "rustls-graviola";
+#elif defined(GIT_HTTPS) && defined(GIT_OPENSSL)
 		return "openssl";
 #elif defined(GIT_HTTPS) && defined(GIT_OPENSSL_DYNAMIC)
 		return "openssl-dynamic";
