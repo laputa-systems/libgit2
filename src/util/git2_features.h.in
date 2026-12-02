@@ -42,6 +42,7 @@
 #cmakedefine GIT_HTTPS 1
 #cmakedefine GIT_OPENSSL 1
 #cmakedefine GIT_OPENSSL_DYNAMIC 1
+#cmakedefine GIT_RUSTLS_GRAVIOLA 1
 #cmakedefine GIT_SECURE_TRANSPORT 1
 #cmakedefine GIT_MBEDTLS 1
 #cmakedefine GIT_SCHANNEL 1

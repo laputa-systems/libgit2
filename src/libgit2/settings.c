@@ -30,6 +30,7 @@
 #include "streams/registry.h"
 #include "streams/mbedtls.h"
 #include "streams/openssl.h"
+#include "streams/rustls.h"
 #include "streams/socket.h"
 #include "transports/smart.h"
 #include "transports/http.h"
@@ -216,6 +217,12 @@ int git_libgit2_opts(int key, ...)
 			const char *file = va_arg(ap, const char *);
 			const char *path = va_arg(ap, const char *);
 			error = git_mbedtls__set_cert_location(file, path);
+		}
+#elif defined(GIT_RUSTLS_GRAVIOLA)
+		{
+			const char *file = va_arg(ap, const char *);
+			const char *path = va_arg(ap, const char *);
+			error = git_rustls__set_cert_location(file, path);
 		}
 #else
 		git_error_set(GIT_ERROR_SSL, "TLS backend doesn't support certificate locations");

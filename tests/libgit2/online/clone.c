@@ -1,5 +1,8 @@
 #include "clar_libgit2.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+
 #include "git2/clone.h"
 #include "git2/cred_helpers.h"
 #include "remote.h"
@@ -624,11 +627,18 @@ static int succeed_certificate_check(git_cert *cert, int valid, const char *host
 
 static int x509_succeed_certificate_check(git_cert *cert, int valid, const char *host, void *payload)
 {
-	GIT_UNUSED(valid);
+	const git_cert_x509 *x509;
+	const unsigned char *der;
 	GIT_UNUSED(payload);
 
 	cl_assert_equal_s("github.com", host);
 	cl_assert_equal_i(GIT_CERT_X509, cert->cert_type);
+	cl_assert_equal_i(1, valid);
+	x509 = (const git_cert_x509 *)cert;
+	cl_assert(x509->data != NULL);
+	cl_assert(x509->len > 4);
+	der = x509->data;
+	cl_assert_equal_i(0x30, der[0]);
 
 	return 0;
 }
@@ -980,6 +990,30 @@ void test_online_clone__certificate_valid(void)
 	g_options.fetch_opts.callbacks.certificate_check = x509_succeed_certificate_check;
 
 	cl_git_pass(git_clone(&g_repo, "https://github.com/libgit2/TestGitRepository", "./foo", &g_options));
+}
+
+void test_online_clone__invalid_ca_directory_preserves_previous_trust(void)
+{
+	const char *ca_file = getenv("SSL_CERT_FILE");
+	FILE *file;
+
+	if (!ca_file || !(file = fopen(ca_file, "rb"))) {
+		ca_file = "/etc/ssl/cert.pem";
+		file = fopen(ca_file, "rb");
+	}
+	if (!file) {
+		ca_file = "/etc/ssl/certs/ca-certificates.crt";
+		file = fopen(ca_file, "rb");
+	}
+	if (!file)
+		cl_skip();
+	fclose(file);
+
+	cl_git_pass(git_libgit2_opts(GIT_OPT_SET_SSL_CERT_LOCATIONS, ca_file, NULL));
+	cl_must_pass(p_mkdir("./invalid-ca", 0777));
+	cl_git_mkfile("./invalid-ca/not-a-certificate", "not a certificate");
+	cl_git_fail(git_libgit2_opts(GIT_OPT_SET_SSL_CERT_LOCATIONS, NULL, "./invalid-ca"));
+	cl_git_pass(git_clone(&g_repo, "https://github.com/libgit2/TestGitRepository", "./foo", NULL));
 }
 
 void test_online_clone__start_with_http(void)
