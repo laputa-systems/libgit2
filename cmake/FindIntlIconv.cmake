@@ -24,6 +24,7 @@ endif()
 if(ICONV_INCLUDE_DIR AND libc_has_iconv)
 	set(ICONV_FOUND TRUE)
 	set(ICONV_LIBRARIES "")
+	set(ICONV_PC_LIBRARIES "")
 	if(NOT ICONV_FIND_QUIETLY)
 		message(STATUS "Found Iconv: provided by libc")
 	endif(NOT ICONV_FIND_QUIETLY)
@@ -38,10 +39,12 @@ elseif(ICONV_INCLUDE_DIR AND iconv_lib)
 	   (iconv_path MATCHES "\\.sdk/usr/lib$" OR
 	    (IS_ABSOLUTE "${CMAKE_OSX_SYSROOT}" AND
 	     iconv_path STREQUAL "${CMAKE_OSX_SYSROOT}/usr/lib")))
-		set(ICONV_LIBRARIES "-l${iconv_name}")
+		set(ICONV_PC_LIBRARIES "-l${iconv_name}")
 	else()
-		set(ICONV_LIBRARIES "-L${iconv_path} -l${iconv_name}")
+		set(ICONV_PC_LIBRARIES "-L${iconv_path} -l${iconv_name}")
 	endif()
+
+	set(ICONV_LIBRARIES "${iconv_lib}")
 
 	if(NOT ICONV_FIND_QUIETLY)
 		message(STATUS "Found Iconv: ${ICONV_LIBRARIES}")

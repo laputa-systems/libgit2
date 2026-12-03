@@ -4,3 +4,6 @@
 add_subdirectory(headertest)
 add_subdirectory(libgit2)
 add_subdirectory(util)
+
+add_test(NAME find_intl_iconv
+	COMMAND "${CMAKE_COMMAND}" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/find_intl_iconv.cmake")
