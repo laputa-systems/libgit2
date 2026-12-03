@@ -34,7 +34,14 @@ elseif(ICONV_INCLUDE_DIR AND iconv_lib)
 	get_filename_component(iconv_path ${iconv_lib} PATH)
 	get_filename_component(iconv_name ${iconv_lib} NAME_WE)
 	string(REGEX REPLACE "^lib" "" iconv_name ${iconv_name})
-	set(ICONV_LIBRARIES "-L${iconv_path} -l${iconv_name}")
+	if(APPLE AND iconv_path IN_LIST CMAKE_C_IMPLICIT_LINK_DIRECTORIES AND
+	   (iconv_path MATCHES "\\.sdk/usr/lib$" OR
+	    (IS_ABSOLUTE "${CMAKE_OSX_SYSROOT}" AND
+	     iconv_path STREQUAL "${CMAKE_OSX_SYSROOT}/usr/lib")))
+		set(ICONV_LIBRARIES "-l${iconv_name}")
+	else()
+		set(ICONV_LIBRARIES "-L${iconv_path} -l${iconv_name}")
+	endif()
 
 	if(NOT ICONV_FIND_QUIETLY)
 		message(STATUS "Found Iconv: ${ICONV_LIBRARIES}")
